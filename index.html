@@ -1,0 +1,2687 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campo Volo Nucleo GEV Inverno e Monteleone — Portale UAS</title>
+  <style>
+    :root {
+      --bg: #0b1324;
+      --bg-soft: #111c33;
+      --card: #16233e;
+      --card-2: #1c2c4d;
+      --border: #2a3f6b;
+      --text: #eef4ff;
+      --muted: #9eb2d6;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: linear-gradient(180deg, #09101f 0%, #0f1b33 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+    .header-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+    }
+    .logos-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .logo-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      border: 2px solid var(--primary);
+      background: #0e1930;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      color: #93c5fd;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .logo-badge.filled {
+      background: var(--primary);
+      color: #fff;
+    }
+    .logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .partner-logo-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0d172b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-weight: 800;
+      font-size: 0.8rem;
+      color: #93c5fd;
+      flex-shrink: 0;
+    }
+    .partner-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #fff;
+      padding: 3px;
+      display: block;
+    }
+    h1.main-title {
+      margin: 0 0 6px;
+      font-size: clamp(1.2rem, 2.6vw, 1.75rem);
+      line-height: 1.25;
+      color: #60a5fa;
+      letter-spacing: 0.3px;
+    }
+    .subtitle {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .field-status-banner {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      background: rgba(16, 185, 129, 0.14);
+      color: #a7f3d0;
+    }
+    .field-status-banner.warn {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.16);
+      color: #fde68a;
+    }
+    .field-status-banner.closed {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: rgba(239, 68, 68, 0.16);
+      color: #fecaca;
+    }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+    .sync-pill.local {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+    .user-bar {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #1e3a8a;
+      border: 2px solid #60a5fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #dbeafe;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .role-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(96, 165, 250, 0.5);
+      color: #93c5fd;
+    }
+    .role-badge.student {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #6ee7b7;
+    }
+    .role-badge.gev {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: rgba(251, 191, 36, 0.55);
+      color: #fde68a;
+    }
+    .role-badge.collab {
+      background: rgba(139, 92, 246, 0.22);
+      border-color: rgba(167, 139, 250, 0.55);
+      color: #ddd6fe;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) { background: #263b66; }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #042f2e;
+    }
+    .btn-warn {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fde68a;
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.55);
+      color: #fca5a5;
+    }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+    .nav-btn {
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      background: var(--primary);
+      border-color: #60a5fa;
+      color: #fff;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      color: #93c5fd;
+    }
+    .card h3 {
+      margin: 18px 0 8px;
+      font-size: 1rem;
+      color: #bfdbfe;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0d172b;
+      color: var(--text);
+      font-size: 0.93rem;
+    }
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0d172b;
+      font-size: 0.88rem;
+      color: var(--text);
+      cursor: pointer;
+      margin-bottom: 0;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #60a5fa;
+    }
+    .map-frame {
+      width: 100%;
+      height: 260px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 10px;
+      background: #0c1629;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    th, td {
+      padding: 10px 11px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: #101b32;
+      color: #93c5fd;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .code-tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: rgba(59, 130, 246, 0.22);
+      border: 1px solid #60a5fa;
+      color: #dbeafe;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .tag-type {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(59, 130, 246, 0.18);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #93c5fd;
+    }
+    .tag-type.sponsor {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(251, 191, 36, 0.5);
+      color: #fcd34d;
+    }
+    .tag-type.ok {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #6ee7b7;
+    }
+    .tag-type.entity {
+      background: rgba(139, 92, 246, 0.2);
+      border-color: rgba(167, 139, 250, 0.5);
+      color: #ddd6fe;
+    }
+    .module-item {
+      background: #101b32;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sub-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #0e182d;
+      border: 1px dashed var(--border);
+    }
+    .alert {
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    .alert-success {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      color: #a7f3d0;
+    }
+    .alert-warn {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      color: #fde68a;
+    }
+    .alert-danger {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      color: #fecaca;
+    }
+    .login-box {
+      max-width: 560px;
+      margin: 18px auto;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0e182d;
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: #60a5fa;
+      color: #fff;
+    }
+    .stat-card {
+      background: #101b32;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat-num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #60a5fa;
+    }
+    .footer-disclaimer {
+      margin-top: 24px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #0e172a;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    .hidden { display: none !important; }
+    @media print {
+      body { background: #fff; color: #000; }
+      .no-print, .nav-grid, .user-bar .btn { display: none !important; }
+      .card, .header-box, .footer-disclaimer { background: #fff; border: 1px solid #ccc; color: #000; box-shadow: none; }
+      th { background: #eee; color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <div class="header-box">
+      <div class="logos-row">
+        <div class="logo-badge" id="hdrLogoGev">GEV</div>
+        <div class="logo-badge" id="hdrLogoUas">UAS</div>
+        <div class="logo-badge filled" id="hdrLogoDf">DF</div>
+      </div>
+      <h1 class="main-title" id="hdrTitle">CAMPO VOLO NUCLEO GEV INVERNO E MONTELEONE</h1>
+      <p class="subtitle" id="hdrSubtitle">
+        Nucleo GEV • Gruppo Droni GEV • Gruppo Dron Flight • Teoria: P.le Cavalieri di Malta, 5 • Pratica: Campo Comunale
+      </p>
+      <div id="syncStatusPill" class="sync-pill local">⏳ Connessione Cloud Firestore in corso...</div>
+
+      <!-- BACHECA STATO CAMPO / METEO -->
+      <div id="fieldStatusBanner" class="field-status-banner">
+        <span id="fieldStatusText">🟢 Campo Volo e Aula: OPERATIVI — Regolare attività secondo calendario</span>
+        <span id="fieldStatusUpdated" style="font-size:0.76rem;opacity:0.85;"></span>
+      </div>
+
+      <div id="loggedUserBar" class="user-bar hidden">
+        <div class="user-info">
+          <div class="avatar" id="hdrAvatar">CL</div>
+          <div>
+            <strong id="hdrUserName">Capizzi Luigi</strong>
+            <div style="font-size:0.8rem;color:var(--muted)" id="hdrUserCode">ID: 2026</div>
+          </div>
+          <span class="role-badge" id="hdrRoleBadge">ISTRUTTORE UAS</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+          <button class="btn btn-sm" onclick="exportAllJson()">Backup JSON</button>
+          <label class="btn btn-sm" style="margin:0;cursor:pointer;">
+            Importa
+            <input type="file" accept=".json" style="display:none" onchange="importAllJson(event)" />
+          </label>
+          <button class="btn btn-sm btn-danger" onclick="logoutUser()">Esci</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGIN SCREEN -->
+    <div id="loginView" class="card login-box">
+      <h2>Accesso Portale Campo Volo</h2>
+
+      <div class="tabs">
+        <button id="tabStudentBtn" class="tab-btn active" onclick="switchLoginTab('student')">Allievo / Volo Libero</button>
+        <button id="tabGevBtn" class="tab-btn" onclick="switchLoginTab('gev')">Gruppo Droni GEV</button>
+        <button id="tabInstructorBtn" class="tab-btn" onclick="switchLoginTab('instructor')">Istruttore</button>
+      </div>
+
+      <!-- STUDENT LOGIN -->
+      <div id="studentLoginPanel">
+        <div style="margin-bottom:12px;">
+          <label for="studentCodeInput">Codice Allievo / Pilota</label>
+          <input id="studentCodeInput" type="text" maxlength="10" placeholder="Codice" />
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary" style="flex:1;justify-content:center;" onclick="loginStudent()">Accedi</button>
+          <button class="btn btn-accent" style="flex:1;justify-content:center;" onclick="openGuestRegistration('Allievo Esterno / Dron Flight')">Nuova Iscrizione</button>
+        </div>
+      </div>
+
+      <!-- GRUPPO DRONI GEV LOGIN -->
+      <div id="gevLoginPanel" class="hidden">
+        <div style="margin-bottom:12px;">
+          <label for="gevMemberName">Nominativo Volontario / Operatore GEV</label>
+          <input id="gevMemberName" type="text" placeholder="Nome e Cognome" />
+        </div>
+        <div style="margin-bottom:12px;">
+          <label for="gevCodeInput">Codice Personale o Codice Gruppo Droni GEV</label>
+          <input id="gevCodeInput" type="text" maxlength="15" placeholder="Codice" />
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary" style="flex:1;justify-content:center;" onclick="loginGevGroup()">Accedi Gruppo Droni GEV</button>
+          <button class="btn btn-warn" style="flex:1;justify-content:center;" onclick="openGuestRegistration('Gruppo Droni GEV')">Registra Membro GEV</button>
+        </div>
+      </div>
+
+      <!-- INSTRUCTOR LOGIN -->
+      <div id="instructorLoginPanel" class="hidden">
+        <div style="margin-bottom:12px;">
+          <label for="instructorSelect">Seleziona Istruttore</label>
+          <select id="instructorSelect">
+            <option value="inst_capizzi">Capizzi Luigi</option>
+            <option value="inst_fanchini">Fanchini Antonella</option>
+            <option value="inst_martuccio">Martuccio Piero</option>
+          </select>
+        </div>
+        <div style="margin-bottom:12px;">
+          <label for="instructorPinInput">Codice</label>
+          <input id="instructorPinInput" type="password" inputmode="numeric" placeholder="Codice" />
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="loginInstructor()">Accedi</button>
+
+        <!-- INGRESSO NUOVO PILOTA COLLABORATORE -->
+        <div class="sub-box">
+          <strong style="display:block;margin-bottom:8px;color:#ddd6fe;">Ingresso Nuovo Pilota Collaboratore del Campo</strong>
+          <div class="grid-2">
+            <div>
+              <label for="loginCollabName">Nominativo Pilota Collaboratore *</label>
+              <input id="loginCollabName" type="text" placeholder="Nome e Cognome" />
+            </div>
+            <div>
+              <label for="loginCollabRole">Ruolo sul Campo *</label>
+              <select id="loginCollabRole">
+                <option value="Pilota aiuto istruttore">Pilota aiuto istruttore</option>
+                <option value="Osservatore">Osservatore</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-accent" style="width:100%;justify-content:center;margin-top:10px;" onclick="registerAndEnterCollaborator('login')">
+            Registra Collaboratore ed Entra
+          </button>
+        </div>
+      </div>
+
+      <div id="loginFeedback"></div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="appView" class="hidden">
+      <div class="nav-grid no-print" id="mainNav">
+        <button class="nav-btn active" data-sec="sec1" onclick="showSection('sec1')">1. Classi, Volo Libero & Moduli</button>
+        <button class="nav-btn" data-sec="sec2" onclick="showSection('sec2')">2. Iscrizione & Checklist Campo</button>
+        <button class="nav-btn" data-sec="sec3" onclick="showSection('sec3')">3. Configuratore & Percorso</button>
+        <button class="nav-btn" data-sec="sec4" onclick="showSection('sec4')">4. Incontri & Prenotazione Slot</button>
+        <button class="nav-btn" data-sec="sec5" onclick="showSection('sec5')">5. Sedi & Mappa (Sala + Campo)</button>
+        <button class="nav-btn instructor-only" data-sec="sec6" onclick="showSection('sec6')">6. Pannello Istruttori & Logbook</button>
+        <button class="nav-btn" data-sec="sec7" onclick="showSection('sec7')">7. Collaboratori & Sponsor</button>
+        <button class="nav-btn" data-sec="sec8" onclick="showSection('sec8')">8. Profilo, Ore & Foto</button>
+      </div>
+
+      <!-- SEC 1: CLASSI, VOLO LIBERO & MODULI -->
+      <div id="sec1" class="card section-panel">
+        <h2>1. Percorso Formativo, Volo Libero, CRM, COM & Moduli</h2>
+        <div class="grid-4">
+          <div class="stat-card">
+            <strong>Categorie Open (A1-A3 / A2)</strong>
+            <p style="color:var(--muted);font-size:0.86rem;">Approccio teorico in sala, pratica al campo volo o percorso combinato teorico + pratico.</p>
+          </div>
+          <div class="stat-card">
+            <strong>Categorie Specific (STS-01 / STS-02)</strong>
+            <p style="color:var(--muted);font-size:0.86rem;">Approfondimento tecnico-operativo e volo sul campo con scelta tra teorico, pratico o entrambi.</p>
+          </div>
+          <div class="stat-card">
+            <strong>Volo Libero al Campo</strong>
+            <p style="color:var(--muted);font-size:0.86rem;">Sessioni pratiche di addestramento libero al Campo Comunale nel rispetto delle regole di sicurezza e spazio aereo.</p>
+          </div>
+          <div class="stat-card">
+            <strong>Gruppo Droni GEV & Missioni</strong>
+            <p style="color:var(--muted);font-size:0.86rem;">Rilievi ambientali GEV, fotogrammetria, esercitazioni operative e coordinamento in squadra.</p>
+          </div>
+        </div>
+
+        <h3>Approfondimento CRM e COM nelle Operazioni UAS</h3>
+        <div class="grid-2">
+          <div class="stat-card">
+            <strong>CRM — Crew Resource Management</strong>
+            <p style="color:var(--muted);font-size:0.86rem;margin:6px 0 0;line-height:1.45;">
+              Riguarda l'uso efficace di tutte le risorse disponibili (umane, procedurali e tecniche) per operare in sicurezza. Definisce i ruoli (pilota, osservatore/spotter, supporto a terra), previene l'errore umano, gestisce stress e carico di lavoro, favorisce il confronto aperto nel team e guida le decisioni (ADM) in condizioni normali o anomale.
+            </p>
+          </div>
+          <div class="stat-card">
+            <strong>COM — Aeronautical Communications</strong>
+            <p style="color:var(--muted);font-size:0.86rem;margin:6px 0 0;line-height:1.45;">
+              Riguarda la chiarezza, precisione e disciplina delle comunicazioni operative (radio, interfono o coordinamento sul campo). Include fraseologia chiara e non ambigua, conferme di ricezione (read-back), segnalazione tempestiva di ostacoli o interferenze, procedure di perdita collegamento e coordinamento con gli enti/squadre coinvolti.
+            </p>
+          </div>
+        </div>
+
+        <h3>Moduli Disponibili (Consultazione — Download riservato agli iscritti / Gruppo GEV / Collaboratori)</h3>
+        <div id="downloadLockBanner"></div>
+        <div id="moduleListFeedback"></div>
+        <div id="modulesListBox" style="display:flex;flex-direction:column;gap:10px;margin-top:10px;"></div>
+      </div>
+
+      <!-- SEC 2: ISCRIZIONE & CHECKLIST -->
+      <div id="sec2" class="card section-panel hidden">
+        <h2>2. Iscrizione al Campo Volo & Checklist Documentale</h2>
+
+        <div class="grid-2">
+          <div>
+            <label for="regName">Nome e Cognome *</label>
+            <input id="regName" type="text" placeholder="Nome e Cognome" />
+          </div>
+          <div>
+            <label for="regPhone">Telefono / WhatsApp *</label>
+            <input id="regPhone" type="tel" placeholder="Telefono" />
+          </div>
+          <div>
+            <label for="regEmail">Email</label>
+            <input id="regEmail" type="email" placeholder="Email" />
+          </div>
+          <div>
+            <label for="regDrone">Drone Utilizzato / Posseduto</label>
+            <input id="regDrone" type="text" placeholder="Modello drone" />
+          </div>
+          <div>
+            <label for="regCategory">Attività / Categoria UAS *</label>
+            <select id="regCategory">
+              <option value="Open A1-A3">Open A1-A3</option>
+              <option value="Open A2">Open A2</option>
+              <option value="Specific STS-01">Specific STS-01</option>
+              <option value="Specific STS-02">Specific STS-02</option>
+              <option value="Volo Libero">Volo Libero</option>
+            </select>
+          </div>
+          <div>
+            <label for="regApproach">Modalità di Approccio *</label>
+            <select id="regApproach">
+              <option value="Teorico + Pratico (Entrambi)">Teorico + Pratico (Entrambi)</option>
+              <option value="Solo Teorico (Sala)">Solo Teorico (Sala)</option>
+              <option value="Solo Pratico (Sul Campo)">Solo Pratico (Sul Campo)</option>
+            </select>
+          </div>
+          <div>
+            <label for="regGroup">Gruppo di Appartenenza</label>
+            <select id="regGroup">
+              <option value="Allievo Esterno / Dron Flight">Allievo Esterno / Dron Flight</option>
+              <option value="Gruppo Droni GEV">Gruppo Droni GEV</option>
+              <option value="Volontario Nucleo GEV">Volontario Nucleo GEV</option>
+            </select>
+          </div>
+        </div>
+
+        <h3>Checklist Documentale Pre-Campo</h3>
+        <div class="grid-3">
+          <label class="check-row">
+            <input type="checkbox" id="chkDFlight" />
+            <span>Codice Operatore D-Flight registrato</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="chkInsurance" />
+            <span>Assicurazione RC UAS in corso di validità</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="chkCertificate" />
+            <span>Attestato Pilota UAS (se già conseguito)</span>
+          </label>
+        </div>
+
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="submitRegistration()">Conferma Iscrizione</button>
+          <button class="btn" onclick="exportRegistrationsCsv()">⬇️ Esporta Iscrizioni CSV</button>
+        </div>
+
+        <div id="regResultBox"></div>
+
+        <h3>Stato Iscrizioni Registrate</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Codice</th>
+                <th>Nominativo</th>
+                <th>Gruppo</th>
+                <th>Attività / Categoria</th>
+                <th>Approccio</th>
+                <th>Checklist Doc.</th>
+                <th>Ore Registrate</th>
+              </tr>
+            </thead>
+            <tbody id="regPublicTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SEC 3: CONFIGURATORE & PERCORSO -->
+      <div id="sec3" class="card section-panel hidden">
+        <h2>3. Configuratore Percorso & Attività</h2>
+        <div class="grid-3">
+          <div>
+            <label for="selCategory">Attività / Categoria UAS</label>
+            <select id="selCategory">
+              <option value="Open A1-A3">Open A1-A3</option>
+              <option value="Open A2">Open A2</option>
+              <option value="Specific STS-01">Specific STS-01</option>
+              <option value="Specific STS-02">Specific STS-02</option>
+              <option value="Volo Libero">Volo Libero</option>
+            </select>
+          </div>
+          <div>
+            <label for="selApproach">Dove Approcciarsi</label>
+            <select id="selApproach">
+              <option value="Teorico + Pratico (Entrambi)">Teorico + Pratico (Entrambi)</option>
+              <option value="Solo Teorico (Sala)">Solo Teorico (Sala)</option>
+              <option value="Solo Pratico (Sul Campo)">Solo Pratico (Sul Campo)</option>
+            </select>
+          </div>
+          <div>
+            <label for="selAvailability">Disponibilità Preferita</label>
+            <select id="selAvailability">
+              <option value="Sabato Mattina">Sabato Mattina</option>
+              <option value="Sabato Pomeriggio">Sabato Pomeriggio</option>
+              <option value="Domenica Mattina">Domenica Mattina</option>
+              <option value="Infrasettimanale Serale (Teoria)">Infrasettimanale Serale (Teoria)</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <button class="btn btn-primary" onclick="savePilotSelection()">Salva Preferenza Percorso</button>
+        </div>
+        <div id="selFeedback"></div>
+      </div>
+
+      <!-- SEC 4: INCONTRI & PRENOTAZIONE SLOT -->
+      <div id="sec4" class="card section-panel hidden">
+        <h2>4. Calendario Incontri & Prenotazione Slot</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data & Ora</th>
+                <th>Tipologia</th>
+                <th>Sede</th>
+                <th>Istruttore</th>
+                <th>Partecipanti & Adesione</th>
+              </tr>
+            </thead>
+            <tbody id="meetingsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SEC 5: SEDI & MAPPA A CARTINA -->
+      <div id="sec5" class="card section-panel hidden">
+        <h2>5. Sedi Operative & Cartina (Sala Teorica + Campo Volo)</h2>
+        <div class="grid-2">
+          <div class="stat-card">
+            <strong>Sala Teorica — Piazzale Cavalieri di Malta, 5</strong>
+            <p style="color:var(--muted);font-size:0.88rem;margin:6px 0 8px;">Inverno e Monteleone (PV) • Briefing e lezioni teoriche</p>
+            <a class="btn btn-sm btn-primary" target="_blank" rel="noopener noreferrer"
+               href="https://www.google.com/maps/search/?api=1&query=Piazzale+Cavalieri+di+Malta+5+Inverno+e+Monteleone+PV">
+              Apri su Google Maps
+            </a>
+            <iframe
+              class="map-frame"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=9.3450%2C45.1020%2C9.3750%2C45.1180&layer=mapnik&marker=45.1102%2C9.3595"
+              title="Cartina Sala Teorica Piazzale Cavalieri di Malta 5 Inverno e Monteleone">
+            </iframe>
+          </div>
+
+          <div class="stat-card">
+            <strong>Campo Volo Pratica — Campo Comunale</strong>
+            <p style="color:var(--muted);font-size:0.88rem;margin:6px 0 8px;">Inverno e Monteleone (PV) • Attività di volo sul campo</p>
+            <a class="btn btn-sm btn-primary" target="_blank" rel="noopener noreferrer"
+               href="https://www.google.com/maps/search/?api=1&query=Campo+Sportivo+Comunale+Inverno+e+Monteleone+PV">
+              Apri su Google Maps
+            </a>
+            <iframe
+              class="map-frame"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=9.3420%2C45.1000%2C9.3720%2C45.1160&layer=mapnik&marker=45.1085%2C9.3565"
+              title="Cartina Campo Volo Comunale Inverno e Monteleone">
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEC 6: PANNELLO ISTRUTTORI & LOGBOOK -->
+      <div id="sec6" class="card section-panel hidden">
+        <h2>6. Pannello Istruttori, Collaboratori, Logbook Ore & Cloud</h2>
+
+        <div class="grid-4" style="margin-bottom:16px;">
+          <div class="stat-card">
+            <div style="color:var(--muted);font-size:0.82rem;">Iscrizioni Totali</div>
+            <div class="stat-num" id="statTotalReg">0</div>
+          </div>
+          <div class="stat-card">
+            <div style="color:var(--muted);font-size:0.82rem;">Prossimo Codice</div>
+            <div class="stat-num" id="statNextCode">0001</div>
+          </div>
+          <div class="stat-card">
+            <div style="color:var(--muted);font-size:0.82rem;">Piloti Collaboratori</div>
+            <div class="stat-num" id="statTotalCollabs">0</div>
+          </div>
+          <div class="stat-card">
+            <div style="color:var(--muted);font-size:0.82rem;">Ore Totali Istruttori</div>
+            <div class="stat-num" id="statInstructorHours">0.0 h</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;" class="no-print">
+          <button class="btn btn-primary" onclick="exportRegistrationsCsv()">⬇️ Esporta Iscrizioni & Ore CSV</button>
+          <button class="btn btn-warn" onclick="exportInstructorLogbookCsv()">⬇️ Esporta Logbook Istruttori CSV</button>
+          <button class="btn btn-accent" onclick="window.print()">🖨️ Stampa / Salva Resoconto PDF</button>
+        </div>
+
+        <!-- INGRESSO E REGISTRAZIONE NUOVO PILOTA COLLABORATORE -->
+        <h3>Piloti Collaboratori del Campo (Pilota aiuto istruttore / Osservatore)</h3>
+        <div class="stat-card" style="background:#12203b;">
+          <div class="grid-3">
+            <div>
+              <label for="adminCollabName">Nominativo Pilota Collaboratore *</label>
+              <input id="adminCollabName" type="text" placeholder="Nome e Cognome" />
+            </div>
+            <div>
+              <label for="adminCollabRole">Ruolo sul Campo *</label>
+              <select id="adminCollabRole">
+                <option value="Pilota aiuto istruttore">Pilota aiuto istruttore</option>
+                <option value="Osservatore">Osservatore</option>
+              </select>
+            </div>
+            <div>
+              <label for="adminCollabNotes">Note / Qualifica (opzionale)</label>
+              <input id="adminCollabNotes" type="text" placeholder="Es. A1-A3 / STS-01, disponibilità" />
+            </div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:10px;" onclick="registerAndEnterCollaborator('admin')">
+            + Registra Collaboratore del Campo
+          </button>
+          <div id="adminCollabFeedback"></div>
+
+          <div class="table-wrap" style="margin-top:12px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nominativo</th>
+                  <th>Ruolo Scelto</th>
+                  <th>Note</th>
+                  <th class="no-print">Azioni</th>
+                </tr>
+              </thead>
+              <tbody id="collaboratorsAdminTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- BACHECA STATO CAMPO / METEO -->
+        <h3>Aggiorna Stato Campo Volo / Avviso Meteo</h3>
+        <div class="stat-card" style="background:#12203b;">
+          <div class="grid-2">
+            <div>
+              <label for="statusLevelSelect">Stato Operativo</label>
+              <select id="statusLevelSelect">
+                <option value="open">🟢 Campo Volo e Aula: OPERATIVI</option>
+                <option value="warn">🟡 Attenzione Meteo / Vento Moderato</option>
+                <option value="closed">🔴 Campo Volo SOSPESO / Chiuso</option>
+              </select>
+            </div>
+            <div>
+              <label for="statusCustomText">Messaggio per Allievi e Gruppo GEV</label>
+              <input id="statusCustomText" type="text" placeholder="Es. Regolare attività sabato mattina al Campo Comunale" />
+            </div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:10px;" onclick="saveFieldStatus()">Pubblica Avviso Stato Campo</button>
+        </div>
+
+        <!-- LOGBOOK ORE DI VOLO ISTRUTTORI -->
+        <h3>Logbook Ore di Volo Istruttori</h3>
+        <div class="grid-3" style="margin-bottom:12px;">
+          <div class="stat-card">
+            <strong>Capizzi Luigi</strong>
+            <div class="stat-num" style="font-size:1.35rem;margin-top:4px;" id="hrs_inst_capizzi">0.0 h</div>
+          </div>
+          <div class="stat-card">
+            <strong>Fanchini Antonella</strong>
+            <div class="stat-num" style="font-size:1.35rem;margin-top:4px;" id="hrs_inst_fanchini">0.0 h</div>
+          </div>
+          <div class="stat-card">
+            <strong>Martuccio Piero</strong>
+            <div class="stat-num" style="font-size:1.35rem;margin-top:4px;" id="hrs_inst_martuccio">0.0 h</div>
+          </div>
+        </div>
+
+        <div class="stat-card" style="background:#12203b;">
+          <div class="grid-4">
+            <div>
+              <label for="logInstSelect">Istruttore *</label>
+              <select id="logInstSelect">
+                <option value="inst_capizzi">Capizzi Luigi</option>
+                <option value="inst_fanchini">Fanchini Antonella</option>
+                <option value="inst_martuccio">Martuccio Piero</option>
+              </select>
+            </div>
+            <div>
+              <label for="logDate">Data Sessione *</label>
+              <input id="logDate" type="date" />
+            </div>
+            <div>
+              <label for="logHours">Durata (Ore) *</label>
+              <input id="logHours" type="number" step="0.25" min="0.25" max="24" value="1.0" />
+            </div>
+            <div>
+              <label for="logActivity">Tipologia Attività</label>
+              <select id="logActivity">
+                <option value="Affiancamento Pratico Allievi">Affiancamento Pratico Allievi</option>
+                <option value="Supervisione Volo Libero">Supervisione Volo Libero</option>
+                <option value="Missione / Esercitazione Gruppo Droni GEV">Missione / Esercitazione Gruppo Droni GEV</option>
+                <option value="Docenza Teorica / Briefing">Docenza Teorica / Briefing</option>
+                <option value="Test Mezzi / Manutenzione">Test Mezzi / Manutenzione</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:10px;">
+            <div>
+              <label for="logDrone">UAS Impiegato</label>
+              <input id="logDrone" type="text" placeholder="Es. DJI Matrice 4T, DJI Air 3S, DJI Neo 2" />
+            </div>
+            <div>
+              <label for="logNotes">Note Missione / Sessione</label>
+              <input id="logNotes" type="text" placeholder="Sede, condizioni meteo o dettagli operativi" />
+            </div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:10px;" onclick="addInstructorLogEntry()">+ Registra Ore di Volo Istruttore</button>
+          <div id="instLogFeedback"></div>
+
+          <div class="table-wrap" style="margin-top:12px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Istruttore</th>
+                  <th>Attività</th>
+                  <th>UAS</th>
+                  <th>Ore</th>
+                  <th>Note</th>
+                  <th class="no-print">Azioni</th>
+                </tr>
+              </thead>
+              <tbody id="instructorLogTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CARICAMENTO MODULI DIDATTICI / OPERATIVI -->
+        <h3>Carica Modulo per Allievi & Gruppo GEV (Download sbloccato dopo iscrizione)</h3>
+        <div class="stat-card" style="background:#12203b;">
+          <div class="grid-2">
+            <div>
+              <label for="modTitle">Titolo Modulo *</label>
+              <input id="modTitle" type="text" placeholder="Es. Modulo Open A1-A3 / Volo Libero / CRM / COM" />
+            </div>
+            <div>
+              <label for="modStep">Categoria / Area</label>
+              <select id="modStep">
+                <option value="Open A1-A3 — Teoria & Pratica">Open A1-A3 — Teoria & Pratica</option>
+                <option value="Open A2 — Teoria & Pratica">Open A2 — Teoria & Pratica</option>
+                <option value="Specific STS-01 — Operativo">Specific STS-01 — Operativo</option>
+                <option value="Specific STS-02 — Operativo">Specific STS-02 — Operativo</option>
+                <option value="Volo Libero — Regole Campo">Volo Libero — Regole Campo</option>
+                <option value="CRM — Crew Resource Management">CRM — Crew Resource Management</option>
+                <option value="COM — Aeronautical Communications">COM — Aeronautical Communications</option>
+                <option value="Gruppo Droni GEV — Procedure">Gruppo Droni GEV — Procedure</option>
+              </select>
+            </div>
+            <div>
+              <label for="modFile">Allega File (PDF, documento, immagine — max ~700 KB)</label>
+              <input id="modFile" type="file" accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg" />
+            </div>
+            <div>
+              <label for="modUrl">Oppure Link Esterno (https://...)</label>
+              <input id="modUrl" type="url" placeholder="https://..." />
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            <label for="modDesc">Descrizione Breve</label>
+            <input id="modDesc" type="text" placeholder="Contenuto o istruzioni del modulo" />
+          </div>
+          <button class="btn btn-primary" style="margin-top:10px;" onclick="addCourseModule()">+ Pubblica Modulo</button>
+          <div id="moduleUploadFeedback"></div>
+        </div>
+
+        <!-- BRANDING 3 LOGOS -->
+        <h3>Nome & 3 Loghi (Nucleo GEV • Droni GEV • Dron Flight)</h3>
+        <div class="grid-3">
+          <div class="stat-card">
+            <label>1. Logo Nucleo GEV</label>
+            <input type="file" accept="image/*" onchange="uploadBrandLogo(event, 'gev')" />
+            <input type="text" id="urlLogoGev" placeholder="Oppure incolla URL https://..." style="margin-top:6px;" />
+            <button class="btn btn-sm" style="margin-top:6px;" onclick="saveBrandUrl('gev')">Salva URL GEV</button>
+          </div>
+          <div class="stat-card">
+            <label>2. Foto Drone (Gruppo Droni GEV)</label>
+            <input type="file" accept="image/*" onchange="uploadBrandLogo(event, 'uas')" />
+            <input type="text" id="urlLogoUas" placeholder="Oppure incolla URL https://..." style="margin-top:6px;" />
+            <button class="btn btn-sm" style="margin-top:6px;" onclick="saveBrandUrl('uas')">Salva URL Drone</button>
+          </div>
+          <div class="stat-card">
+            <label>3. Logo Gruppo Dron Flight</label>
+            <input type="file" accept="image/*" onchange="uploadBrandLogo(event, 'df')" />
+            <input type="text" id="urlLogoDf" placeholder="Oppure incolla URL https://..." style="margin-top:6px;" />
+            <button class="btn btn-sm" style="margin-top:6px;" onclick="saveBrandUrl('df')">Salva URL Dron Flight</button>
+          </div>
+        </div>
+
+        <!-- FOTO ISTRUTTORE -->
+        <h3>Foto Pilota Istruttore</h3>
+        <div class="grid-2">
+          <div>
+            <label for="adminPhotoTarget">Seleziona Istruttore</label>
+            <select id="adminPhotoTarget">
+              <option value="inst_capizzi">Capizzi Luigi</option>
+              <option value="inst_fanchini">Fanchini Antonella</option>
+              <option value="inst_martuccio">Martuccio Piero</option>
+            </select>
+          </div>
+          <div>
+            <label>Carica Foto</label>
+            <input type="file" accept="image/*" onchange="uploadInstructorPhoto(event)" />
+          </div>
+        </div>
+        <div id="adminMediaFeedback"></div>
+
+        <!-- NUOVO INCONTRO -->
+        <h3>Programma Nuovo Incontro Teorico / Pratico / Volo Libero</h3>
+        <div class="grid-3">
+          <div>
+            <label for="meetDate">Data e Ora</label>
+            <input id="meetDate" type="datetime-local" />
+          </div>
+          <div>
+            <label for="meetType">Tipologia</label>
+            <select id="meetType">
+              <option value="Teoria in Aula">Teoria in Aula</option>
+              <option value="Pratica Campo Volo">Pratica Campo Volo</option>
+              <option value="Volo Libero Assistito">Volo Libero Assistito</option>
+              <option value="Esercitazione Gruppo Droni GEV">Esercitazione Gruppo Droni GEV</option>
+              <option value="Teoria + Pratica Campo">Teoria + Pratica Campo</option>
+            </select>
+          </div>
+          <div>
+            <label for="meetLocation">Sede</label>
+            <input id="meetLocation" type="text" value="Campo Comunale Inverno e Monteleone" />
+          </div>
+        </div>
+        <div style="margin-top:8px;">
+          <label for="meetNotes">Note Operative</label>
+          <input id="meetNotes" type="text" placeholder="Note" />
+        </div>
+        <button class="btn btn-primary" style="margin-top:10px;" onclick="addMeeting()">+ Aggiungi Incontro</button>
+
+        <!-- REGISTRO COMPLETO ISCRIZIONI & PRESENZE ALLIEVI -->
+        <h3>Registro Completo Iscrizioni & Ore Pratiche Allievi</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Codice</th>
+                <th>Allievo / Pilota</th>
+                <th>Contatti</th>
+                <th>Attività & Approccio</th>
+                <th>Checklist Doc.</th>
+                <th>Ore / Sedute</th>
+                <th class="no-print">Registra Presenza & Azioni</th>
+              </tr>
+            </thead>
+            <tbody id="adminRegTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SEC 7: COLLABORATORI & SPONSOR -->
+      <div id="sec7" class="card section-panel hidden">
+        <h2>7. Collaboratori & Sponsor</h2>
+
+        <h3>Realtà Istituzionali & Operative di Riferimento</h3>
+        <div class="grid-3">
+          <div class="stat-card">
+            <strong>Nucleo GEV del Comune di Inverno e Monteleone</strong>
+            <p style="color:var(--muted);font-size:0.86rem;margin:6px 0 0;">Ente Pubblico GEV (Regione Lombardia) • Attività istituzionale e territoriale</p>
+          </div>
+          <div class="stat-card">
+            <strong>Gruppo Droni del Nucleo GEV</strong>
+            <p style="color:var(--muted);font-size:0.86rem;margin:6px 0 0;">Operazioni UAS • Monitoraggio ambientale, rilievi e supporto operativo</p>
+          </div>
+          <div class="stat-card">
+            <strong>Gruppo Dron Flight</strong>
+            <p style="color:var(--muted);font-size:0.86rem;margin:6px 0 0;">Attività di volo, sedute propedeutiche e coordinamento piloti</p>
+          </div>
+        </div>
+
+        <h3>Referenti & Istruttori</h3>
+        <div class="grid-3">
+          <div class="stat-card">
+            <strong>Capizzi Luigi</strong>
+            <p style="color:var(--muted);font-size:0.86rem;margin:6px 0 0;">Qualifica Specific STS-01 e STS-02</p>
+          </div>
+          <div class="stat-card">
+            <strong>Fanchini Antonella</strong>
+            <p style="color:var(--muted);font-size:0.86rem;margin:6px 0 0;">Qualifica Specific STS-01 e STS-02</p>
+          </div>
+          <div class="stat-card">
+            <strong>Martuccio Piero</strong>
+            <p style="color:var(--muted);font-size:0.86rem;margin:6px 0 0;">Qualifica Specific STS-01 e STS-02</p>
+          </div>
+        </div>
+
+        <!-- INSERIMENTO COLLABORATORE / SPONSOR (VISIBILE SOLO AGLI ISTRUTTORI) -->
+        <div id="instructorPartnerBox" class="hidden" style="margin-top:18px;">
+          <div class="stat-card" style="background:#12203b;">
+            <h3 style="margin-top:0;">Inserisci Nuovo Collaboratore o Sponsor</h3>
+            <div class="grid-2">
+              <div>
+                <label for="partnerType">Categoria *</label>
+                <select id="partnerType">
+                  <option value="Sponsor">Sponsor</option>
+                  <option value="Collaboratore">Collaboratore</option>
+                </select>
+              </div>
+              <div>
+                <label for="partnerEntityCategory">Appartenenza / Ente *</label>
+                <select id="partnerEntityCategory" onchange="onPartnerEntityChange()">
+                  <option value="Ente pubblico GEV">Ente pubblico GEV (Regione Lombardia)</option>
+                  <option value="Corpo dell'Arma dei Carabinieri">Corpo dell'Arma dei Carabinieri</option>
+                  <option value="Corpo di Polizia di Stato">Corpo di Polizia di Stato</option>
+                  <option value="Protezione Civile">Protezione Civile</option>
+                  <option value="Associazione (generico)">Associazione (generico)</option>
+                  <option value="Privato">Privato</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- SELEZIONE ENTE GEV REGIONE LOMBARDIA -->
+            <div id="gevEntityRow" class="grid-2" style="margin-top:12px;">
+              <div>
+                <label for="partnerGevEntity">Ente Gestore GEV (Regione Lombardia) *</label>
+                <select id="partnerGevEntity">
+                  <option value="Comune di Inverno e Monteleone (PV)">Comune di Inverno e Monteleone (PV)</option>
+                  <option value="Provincia di Pavia">Provincia di Pavia</option>
+                  <option value="Città Metropolitana di Milano">Città Metropolitana di Milano</option>
+                  <option value="Provincia di Lodi">Provincia di Lodi</option>
+                  <option value="Provincia di Bergamo">Provincia di Bergamo</option>
+                  <option value="Provincia di Brescia">Provincia di Brescia</option>
+                  <option value="Provincia di Como">Provincia di Como</option>
+                  <option value="Provincia di Cremona">Provincia di Cremona</option>
+                  <option value="Provincia di Lecco">Provincia di Lecco</option>
+                  <option value="Provincia di Mantova">Provincia di Mantova</option>
+                  <option value="Provincia di Monza e della Brianza">Provincia di Monza e della Brianza</option>
+                  <option value="Provincia di Sondrio">Provincia di Sondrio</option>
+                  <option value="Provincia di Varese">Provincia di Varese</option>
+                  <option value="Parco Lombardo della Valle del Ticino">Parco Lombardo della Valle del Ticino</option>
+                  <option value="Parco Regionale Adda Sud">Parco Regionale Adda Sud</option>
+                  <option value="Parco Regionale Adda Nord">Parco Regionale Adda Nord</option>
+                  <option value="Parco Regionale Oglio Sud">Parco Regionale Oglio Sud</option>
+                  <option value="Parco Regionale Oglio Nord">Parco Regionale Oglio Nord</option>
+                  <option value="Parco Regionale Campo dei Fiori">Parco Regionale Campo dei Fiori</option>
+                  <option value="Parco Regionale delle Groane e della Brughiera Briantea">Parco Regionale delle Groane e della Brughiera Briantea</option>
+                  <option value="Parco Regionale Montevecchia e Valle del Curone">Parco Regionale Montevecchia e Valle del Curone</option>
+                  <option value="Parco Regionale Spina Verde">Parco Regionale Spina Verde</option>
+                  <option value="Parco Regionale Nord Milano">Parco Regionale Nord Milano</option>
+                  <option value="Parco Agricolo Sud Milano">Parco Agricolo Sud Milano</option>
+                  <option value="Parco delle Orobie Bergamasche">Parco delle Orobie Bergamasche</option>
+                  <option value="Parco delle Orobie Valtellinesi">Parco delle Orobie Valtellinesi</option>
+                  <option value="Altro Ente Gestore GEV Regione Lombardia">Altro Ente Gestore GEV Regione Lombardia</option>
+                </select>
+              </div>
+              <div>
+                <label for="partnerGevCustom">Specifica Nucleo / Ente (opzionale)</label>
+                <input id="partnerGevCustom" type="text" placeholder="Es. Nucleo GEV Emilio Bergamaschi / altro Comune" />
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-top:12px;">
+              <div>
+                <label for="partnerName">Nome / Denominazione *</label>
+                <input id="partnerName" type="text" placeholder="Nome soggetto, azienda o ente" />
+              </div>
+              <div>
+                <label for="partnerRole">Ambito / Contributo</label>
+                <input id="partnerRole" type="text" placeholder="Es. Supporto tecnico, patrocinio, collaborazione operativa" />
+              </div>
+              <div>
+                <label for="partnerInfo">Contatti o Link (opzionale)</label>
+                <input id="partnerInfo" type="text" placeholder="Telefono, email o sito web" />
+              </div>
+              <div>
+                <label for="partnerLogoFile">Logo Sponsor / Ente (immagine)</label>
+                <input id="partnerLogoFile" type="file" accept="image/*" />
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label for="partnerLogoUrl">Oppure URL Logo (https://...)</label>
+                <input id="partnerLogoUrl" type="url" placeholder="https://..." />
+              </div>
+            </div>
+            <div style="margin-top:12px;">
+              <button class="btn btn-primary" onclick="addPartner()">+ Salva Collaboratore / Sponsor</button>
+            </div>
+            <div id="partnerFeedback"></div>
+          </div>
+        </div>
+
+        <h3>Collaboratori & Sponsor del Campo</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Logo</th>
+                <th>Categoria</th>
+                <th>Appartenenza / Ente</th>
+                <th>Nome / Denominazione</th>
+                <th>Ruolo / Ambito</th>
+                <th>Contatti / Note</th>
+                <th class="instructor-only-col no-print">Azioni</th>
+              </tr>
+            </thead>
+            <tbody id="partnersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SEC 8: PROFILO -->
+      <div id="sec8" class="card section-panel hidden">
+        <h2>8. Profilo, Riepilogo Ore & Foto</h2>
+        <div id="profileSummaryBox"></div>
+        <div style="margin-top:12px;max-width:400px;">
+          <label>Aggiorna Foto Profilo</label>
+          <input type="file" accept="image/*" onchange="uploadOwnProfilePhoto(event)" />
+        </div>
+        <div id="profileFeedback"></div>
+      </div>
+    </div>
+
+    <!-- NOTA NORMATIVA CHIAREZZA RUOLI -->
+    <div class="footer-disclaimer">
+      <strong>Nota Informativa & Operativa:</strong> Le attività svolte presso la sala teorica e il Campo Comunale di Inverno e Monteleone (PV) nell'ambito del Nucleo GEV, del Gruppo Droni GEV e del Gruppo Dron Flight consistono in <strong>sedute propedeutiche, affiancamento pratico al pilotaggio, volo libero supervisionato e consulenza operativa UAS</strong>. Non sostituiscono gli esami né il rilascio di attestati ufficiali di competenza ENAC, che restano di esclusiva competenza dell'Autorità Aeronautica e delle Entità Riconosciute.
+    </div>
+  </div>
+
+  <!-- FIREBASE SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, doc, setDoc, getDocs, deleteDoc, onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      projectId: "campo-volo-nucleo-gev",
+      authDomain: "campo-volo-nucleo-gev.firebaseapp.com",
+      storageBucket: "campo-volo-nucleo-gev.appspot.com"
+    };
+
+    const INSTRUCTOR_MASTER_CODE = "2026";
+    const GEV_GROUP_ACCESS_CODE = "GEV2026";
+    const INSTRUCTORS = [
+      { id: "inst_capizzi", name: "Capizzi Luigi", initials: "CL", role: "instructor", code: "2026", level: "Qualifica Specific STS-01 e STS-02" },
+      { id: "inst_fanchini", name: "Fanchini Antonella", initials: "FA", role: "instructor", code: "2026", level: "Qualifica Specific STS-01 e STS-02" },
+      { id: "inst_martuccio", name: "Martuccio Piero", initials: "MP", role: "instructor", code: "2026", level: "Qualifica Specific STS-01 e STS-02" }
+    ];
+
+    let db = null;
+    let cloudActive = false;
+    let currentUser = null;
+    let registrations = [];
+    let meetings = [];
+    let selections = [];
+    let partners = [];
+    let modules = [];
+    let instructorLogs = [];
+    let collaborators = [];
+    let userPhotos = {};
+    let branding = { gev: "", uas: "", df: "" };
+    let fieldStatus = {
+      level: "open",
+      text: "🟢 Campo Volo e Aula: OPERATIVI — Regolare attività secondo calendario",
+      updatedAt: ""
+    };
+
+    function isEnrolledForDownload() {
+      if (!currentUser) return false;
+      if (currentUser.role === "instructor" || currentUser.role === "gev" || currentUser.role === "collaborator") return true;
+      if (currentUser.role === "student") {
+        return registrations.some(r => r.id === currentUser.id || String(r.code) === String(currentUser.code));
+      }
+      return false;
+    }
+
+    function padCode(num) {
+      return String(num).padStart(4, "0");
+    }
+
+    function getNextStudentCode() {
+      let maxNum = 0;
+      registrations.forEach(r => {
+        const parsed = parseInt(String(r.code || "0").replace(/\D/g, ""), 10);
+        if (!isNaN(parsed) && parsed > maxNum) maxNum = parsed;
+      });
+      return padCode(maxNum + 1);
+    }
+
+    function saveLocalCache() {
+      try {
+        localStorage.setItem("cv_gev_cache_v12", JSON.stringify({
+          registrations, meetings, selections, partners, modules, instructorLogs, collaborators, userPhotos, branding, fieldStatus
+        }));
+      } catch (e) {}
+    }
+
+    function loadLocalCache() {
+      try {
+        const raw = localStorage.getItem("cv_gev_cache_v12");
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        registrations = data.registrations || [];
+        meetings = data.meetings || [];
+        selections = data.selections || [];
+        partners = data.partners || [];
+        modules = data.modules || [];
+        instructorLogs = data.instructorLogs || [];
+        collaborators = data.collaborators || [];
+        userPhotos = data.userPhotos || {};
+        branding = data.branding || { gev: "", uas: "", df: "" };
+        if (data.fieldStatus) fieldStatus = data.fieldStatus;
+      } catch (e) {}
+    }
+
+    function compressImageFile(file, maxSide = 260, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            let w = img.width;
+            let h = img.height;
+            if (w > h && w > maxSide) {
+              h = Math.round((h * maxSide) / w);
+              w = maxSide;
+            } else if (h >= w && h > maxSide) {
+              w = Math.round((w * maxSide) / h);
+              h = maxSide;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            const outMime = file.type === "image/png" ? "image/png" : "image/jpeg";
+            resolve(canvas.toDataURL(outMime, quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function initCloud() {
+      loadLocalCache();
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const logDateEl = document.getElementById("logDate");
+      if (logDateEl) logDateEl.value = todayIso;
+      renderAll();
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+
+        onSnapshot(collection(db, "registrations"), (snap) => {
+          registrations = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => String(a.code || "").localeCompare(String(b.code || "")));
+          setCloudBadge(true);
+          saveLocalCache();
+          renderAll();
+        }, () => setCloudBadge(false));
+
+        onSnapshot(collection(db, "meetings"), (snap) => {
+          meetings = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
+          saveLocalCache();
+          renderAll();
+        });
+
+        onSnapshot(collection(db, "selections"), (snap) => {
+          selections = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          saveLocalCache();
+        });
+
+        onSnapshot(collection(db, "partners"), (snap) => {
+          partners = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => String(a.createdAt || "").localeCompare(String(b.createdAt || "")));
+          saveLocalCache();
+          renderAll();
+        });
+
+        onSnapshot(collection(db, "field_collaborators"), (snap) => {
+          collaborators = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => String(a.createdAt || "").localeCompare(String(b.createdAt || "")));
+          saveLocalCache();
+          renderAll();
+        });
+
+        onSnapshot(collection(db, "modules"), (snap) => {
+          modules = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => String(a.createdAt || "").localeCompare(String(b.createdAt || "")));
+          saveLocalCache();
+          renderAll();
+        });
+
+        onSnapshot(collection(db, "instructor_logs"), (snap) => {
+          instructorLogs = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+          saveLocalCache();
+          renderAll();
+        });
+
+        onSnapshot(collection(db, "users"), (snap) => {
+          snap.docs.forEach(d => {
+            const data = d.data();
+            if (data && data.photo) userPhotos[d.id] = data.photo;
+          });
+          saveLocalCache();
+          renderAll();
+        });
+
+        onSnapshot(doc(db, "branding", "main"), (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            branding = { ...branding, ...data };
+            if (data.fieldStatus) fieldStatus = data.fieldStatus;
+            saveLocalCache();
+            renderAll();
+          }
+        });
+
+        for (const inst of INSTRUCTORS) {
+          await setDoc(doc(db, "users", inst.id), {
+            name: inst.name,
+            role: "instructor",
+            code: INSTRUCTOR_MASTER_CODE,
+            level: inst.level
+          }, { merge: true });
+        }
+        setCloudBadge(true);
+      } catch (err) {
+        console.error(err);
+        setCloudBadge(false);
+      }
+    }
+
+    function setCloudBadge(active) {
+      cloudActive = active;
+      const pill = document.getElementById("syncStatusPill");
+      if (active) {
+        pill.className = "sync-pill";
+        pill.textContent = "☁️ Cloud Firestore Attivo (campo-volo-nucleo-gev)";
+      } else {
+        pill.className = "sync-pill local";
+        pill.textContent = "⚠️ Modalità Locale (Verifica connessione o regole Firestore)";
+      }
+    }
+
+    window.onPartnerEntityChange = function() {
+      const cat = document.getElementById("partnerEntityCategory")?.value || "Privato";
+      const gevRow = document.getElementById("gevEntityRow");
+      if (gevRow) {
+        gevRow.classList.toggle("hidden", cat !== "Ente pubblico GEV");
+      }
+    };
+
+    window.switchLoginTab = function(tab) {
+      document.getElementById("tabStudentBtn").classList.toggle("active", tab === "student");
+      document.getElementById("tabGevBtn").classList.toggle("active", tab === "gev");
+      document.getElementById("tabInstructorBtn").classList.toggle("active", tab === "instructor");
+      document.getElementById("studentLoginPanel").classList.toggle("hidden", tab !== "student");
+      document.getElementById("gevLoginPanel").classList.toggle("hidden", tab !== "gev");
+      document.getElementById("instructorLoginPanel").classList.toggle("hidden", tab !== "instructor");
+      document.getElementById("loginFeedback").innerHTML = "";
+    };
+
+    window.loginInstructor = function() {
+      const id = document.getElementById("instructorSelect").value;
+      const pin = document.getElementById("instructorPinInput").value.trim();
+      if (pin !== INSTRUCTOR_MASTER_CODE) {
+        document.getElementById("loginFeedback").innerHTML =
+          `<div class="alert alert-danger">Codice non valido.</div>`;
+        return;
+      }
+      const inst = INSTRUCTORS.find(i => i.id === id);
+      currentUser = {
+        id: inst.id,
+        name: inst.name,
+        initials: inst.initials,
+        role: "instructor",
+        code: INSTRUCTOR_MASTER_CODE
+      };
+      enterApp("sec6");
+    };
+
+    window.registerAndEnterCollaborator = async function(source) {
+      const isFromLogin = source === "login";
+      const nameInput = document.getElementById(isFromLogin ? "loginCollabName" : "adminCollabName");
+      const roleSelect = document.getElementById(isFromLogin ? "loginCollabRole" : "adminCollabRole");
+      const notesInput = document.getElementById("adminCollabNotes");
+
+      const name = nameInput ? nameInput.value.trim() : "";
+      const roleField = roleSelect ? roleSelect.value : "Pilota aiuto istruttore";
+      const notes = (!isFromLogin && notesInput && notesInput.value.trim()) ? notesInput.value.trim() : "Collaboratore del campo";
+
+      if (!name) {
+        const msgHtml = `<div class="alert alert-danger">Inserisci il nominativo del Pilota collaboratore.</div>`;
+        if (isFromLogin) {
+          document.getElementById("loginFeedback").innerHTML = msgHtml;
+        } else {
+          document.getElementById("adminCollabFeedback").innerHTML = msgHtml;
+        }
+        return;
+      }
+
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || String(Date.now());
+      const collabId = `collab_${slug}`;
+      const partnerId = `partner_collab_${slug}`;
+
+      const collabRecord = {
+        id: collabId,
+        name,
+        fieldRole: roleField,
+        notes,
+        createdAt: new Date().toISOString()
+      };
+
+      const partnerRecord = {
+        id: partnerId,
+        type: "Collaboratore",
+        entityLabel: "Ente pubblico GEV — Comune di Inverno e Monteleone (PV)",
+        name,
+        role: `Pilota Collaboratore — ${roleField}`,
+        info: notes,
+        logo: "",
+        addedBy: currentUser?.name || name,
+        createdAt: collabRecord.createdAt
+      };
+
+      collaborators = collaborators.filter(c => c.id !== collabId);
+      collaborators.push(collabRecord);
+
+      partners = partners.filter(p => p.id !== partnerId);
+      partners.push(partnerRecord);
+
+      saveLocalCache();
+
+      if (cloudActive && db) {
+        try {
+          await setDoc(doc(db, "field_collaborators", collabId), collabRecord, { merge: true });
+          await setDoc(doc(db, "partners", partnerId), partnerRecord, { merge: true });
+          await setDoc(doc(db, "users", collabId), {
+            name,
+            role: "collaborator",
+            fieldRole: roleField
+          }, { merge: true });
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      if (nameInput) nameInput.value = "";
+      if (!isFromLogin && notesInput) notesInput.value = "";
+
+      if (isFromLogin) {
+        const parts = name.split(/\s+/);
+        const initials = parts.slice(0, 2).map(p => p[0]?.toUpperCase() || "").join("") || "PC";
+        currentUser = {
+          id: collabId,
+          name,
+          initials,
+          role: "collaborator",
+          fieldRole: roleField,
+          code: "COLLAB"
+        };
+        enterApp("sec7");
+      } else {
+        document.getElementById("adminCollabFeedback").innerHTML =
+          `<div class="alert alert-success">Pilota collaboratore <strong>${name}</strong> registrato come <strong>${roleField}</strong>.</div>`;
+        renderAll();
+      }
+    };
+
+    window.deleteCollaborator = async function(collabId) {
+      if (!currentUser || currentUser.role !== "instructor") return;
+      if (!confirm("Rimuovere questo Pilota collaboratore dall'elenco del campo?")) return;
+      const partnerId = collabId.replace(/^collab_/, "partner_collab_");
+      collaborators = collaborators.filter(c => c.id !== collabId);
+      partners = partners.filter(p => p.id !== partnerId);
+      saveLocalCache();
+      if (cloudActive && db) {
+        await deleteDoc(doc(db, "field_collaborators", collabId));
+        await deleteDoc(doc(db, "partners", partnerId));
+      }
+      renderAll();
+    };
+
+    window.loginStudent = function() {
+      const raw = document.getElementById("studentCodeInput").value.trim();
+      const normalized = /^\d+$/.test(raw) ? padCode(parseInt(raw, 10)) : raw.toUpperCase();
+      const found = registrations.find(r => String(r.code).toUpperCase() === normalized);
+      if (!found) {
+        document.getElementById("loginFeedback").innerHTML =
+          `<div class="alert alert-danger">Codice non trovato.</div>`;
+        return;
+      }
+      const parts = found.name.trim().split(/\s+/);
+      const initials = parts.slice(0, 2).map(p => p[0]?.toUpperCase() || "").join("") || "AL";
+      const isGevMember = String(found.group || "").includes("GEV");
+      currentUser = {
+        id: found.id,
+        name: found.name,
+        initials,
+        role: isGevMember ? "gev" : "student",
+        code: found.code
+      };
+      enterApp("sec1");
+    };
+
+    window.loginGevGroup = function() {
+      const memberName = document.getElementById("gevMemberName").value.trim();
+      const rawCode = document.getElementById("gevCodeInput").value.trim();
+      const normalized = /^\d+$/.test(rawCode) ? padCode(parseInt(rawCode, 10)) : rawCode.toUpperCase();
+
+      const found = registrations.find(r => String(r.code).toUpperCase() === normalized);
+      if (found) {
+        const parts = found.name.trim().split(/\s+/);
+        const initials = parts.slice(0, 2).map(p => p[0]?.toUpperCase() || "").join("") || "GV";
+        currentUser = {
+          id: found.id,
+          name: found.name,
+          initials,
+          role: "gev",
+          code: found.code
+        };
+        enterApp("sec1");
+        return;
+      }
+
+      if (normalized === GEV_GROUP_ACCESS_CODE && memberName) {
+        const parts = memberName.split(/\s+/);
+        const initials = parts.slice(0, 2).map(p => p[0]?.toUpperCase() || "").join("") || "GV";
+        const slug = memberName.toLowerCase().replace(/[^a-z0-9]+/g, "_");
+        currentUser = {
+          id: `gev_${slug}`,
+          name: memberName,
+          initials,
+          role: "gev",
+          code: GEV_GROUP_ACCESS_CODE
+        };
+        enterApp("sec1");
+        return;
+      }
+
+      document.getElementById("loginFeedback").innerHTML =
+        `<div class="alert alert-danger">Inserisci il tuo codice personale oppure il nominativo con il codice operativo del Gruppo Droni GEV.</div>`;
+    };
+
+    window.openGuestRegistration = function(defaultGroup = "Allievo Esterno / Dron Flight") {
+      currentUser = {
+        id: "guest_new",
+        name: "Nuovo Iscritto",
+        initials: "NI",
+        role: "guest",
+        code: "-"
+      };
+      const grpSelect = document.getElementById("regGroup");
+      if (grpSelect) grpSelect.value = defaultGroup;
+      enterApp("sec2");
+    };
+
+    function enterApp(defaultSec) {
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+      document.getElementById("loggedUserBar").classList.remove("hidden");
+      document.querySelectorAll(".instructor-only").forEach(el => {
+        el.classList.toggle("hidden", currentUser.role !== "instructor");
+      });
+      document.getElementById("instructorPartnerBox").classList.toggle("hidden", currentUser.role !== "instructor");
+      renderAll();
+      showSection(defaultSec);
+    }
+
+    window.logoutUser = function() {
+      currentUser = null;
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("loggedUserBar").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+      document.getElementById("instructorPinInput").value = "";
+      document.getElementById("studentCodeInput").value = "";
+      document.getElementById("gevCodeInput").value = "";
+    };
+
+    window.showSection = function(secId) {
+      document.querySelectorAll(".section-panel").forEach(el => el.classList.add("hidden"));
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.sec === secId);
+      });
+      const target = document.getElementById(secId);
+      if (target) target.classList.remove("hidden");
+    };
+
+    window.saveFieldStatus = async function() {
+      if (!currentUser || currentUser.role !== "instructor") return;
+      const level = document.getElementById("statusLevelSelect").value;
+      const custom = document.getElementById("statusCustomText").value.trim();
+      const defaults = {
+        open: "🟢 Campo Volo e Aula: OPERATIVI — Regolare attività secondo calendario",
+        warn: "🟡 Attenzione Meteo / Vento Moderato — Verificare aggiornamenti prima del volo",
+        closed: "🔴 Campo Volo SOSPESO / Chiuso per condizioni meteo avverse"
+      };
+      const prefix = level === "open" ? "🟢 " : (level === "warn" ? "🟡 " : "🔴 ");
+      fieldStatus = {
+        level,
+        text: custom ? (prefix + custom) : defaults[level],
+        updatedAt: `Aggiornato da ${currentUser.name} (${new Date().toLocaleString("it-IT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })})`
+      };
+      saveLocalCache();
+      if (cloudActive && db) {
+        await setDoc(doc(db, "branding", "main"), { fieldStatus }, { merge: true });
+      }
+      renderAll();
+    };
+
+    window.addInstructorLogEntry = async function() {
+      if (!currentUser || currentUser.role !== "instructor") return;
+      const instId = document.getElementById("logInstSelect").value;
+      const instObj = INSTRUCTORS.find(i => i.id === instId);
+      const date = document.getElementById("logDate").value;
+      const hours = parseFloat(document.getElementById("logHours").value);
+      const activity = document.getElementById("logActivity").value;
+      const drone = document.getElementById("logDrone").value.trim() || "-";
+      const notes = document.getElementById("logNotes").value.trim() || "-";
+
+      if (!date || isNaN(hours) || hours <= 0) {
+        document.getElementById("instLogFeedback").innerHTML =
+          `<div class="alert alert-danger">Inserisci una data valida e una durata maggiore di 0 ore.</div>`;
+        return;
+      }
+
+      const id = "ilog_" + Date.now();
+      const entry = {
+        id,
+        instructorId: instId,
+        instructorName: instObj ? instObj.name : currentUser.name,
+        date,
+        hours: Math.round(hours * 100) / 100,
+        activity,
+        drone,
+        notes,
+        createdAt: new Date().toISOString()
+      };
+
+      instructorLogs.unshift(entry);
+      saveLocalCache();
+      if (cloudActive && db) {
+        await setDoc(doc(db, "instructor_logs", id), entry);
+      }
+
+      document.getElementById("logNotes").value = "";
+      document.getElementById("instLogFeedback").innerHTML =
+        `<div class="alert alert-success">Registrate <strong>${entry.hours.toFixed(2)} ore</strong> per <strong>${entry.instructorName}</strong>.</div>`;
+      renderAll();
+    };
+
+    window.deleteInstructorLogEntry = async function(id) {
+      if (!currentUser || currentUser.role !== "instructor") return;
+      if (!confirm("Eliminare questa registrazione dal logbook istruttori?")) return;
+      instructorLogs = instructorLogs.filter(l => l.id !== id);
+      saveLocalCache();
+      if (cloudActive && db) {
+        await deleteDoc(doc(db, "instructor_logs", id));
+      }
+      renderAll();
+    };
+
+    window.logStudentAttendance = async function(docId, addHours) {
+      if (!currentUser || currentUser.role !== "instructor") return;
+      const rec = registrations.find(r => r.id === docId);
+      if (!rec) return;
+      const currentHours = Number(rec.loggedHours || 0);
+      const currentSessions = Number(rec.loggedSessions || 0);
+      const updated = {
+        ...rec,
+        loggedHours: Math.round((currentHours + addHours) * 100) / 100,
+        loggedSessions: currentSessions + 1,
+        lastSessionDate: new Date().toISOString().slice(0, 10)
+      };
+      registrations = registrations.map(r => r.id === docId ? updated : r);
+      saveLocalCache();
+      if (cloudActive && db) {
+        await setDoc(doc(db, "registrations", docId), updated, { merge: true });
+      }
+      renderAll();
+    };
+
+    window.toggleMeetingRsvp = async function(meetId) {
+      if (!currentUser || currentUser.role === "guest") {
+        alert("Effettua l'iscrizione o accedi con il tuo codice per prenotare uno slot.");
+        return;
+      }
+      const meet = meetings.find(m => m.id === meetId);
+      if (!meet) return;
+      const list = Array.isArray(meet.participants) ? [...meet.participants] : [];
+      const idx = list.findIndex(p => p.id === currentUser.id);
+      if (idx >= 0) {
+        list.splice(idx, 1);
+      } else {
+        list.push({ id: currentUser.id, name: currentUser.name, code: currentUser.code });
+      }
+      const updated = { ...meet, participants: list };
+      meetings = meetings.map(m => m.id === meetId ? updated : m);
+      saveLocalCache();
+      if (cloudActive && db) {
+        await setDoc(doc(db, "meetings", meetId), updated, { merge: true });
+      }
+      renderAll();
+    };
+
+    window.addCourseModule = async function() {
+      if (!currentUser || currentUser.role !== "instructor") return;
+      const title = document.getElementById("modTitle").value.trim();
+      const step = document.getElementById("modStep").value;
+      const desc = document.getElementById("modDesc").value.trim() || "-";
+      const url = document.getElementById("modUrl").value.trim();
+      const fileInput = document.getElementById("modFile");
+      const file = fileInput.files?.[0];
+
+      if (!title) {
+        document.getElementById("moduleUploadFeedback").innerHTML =
+          `<div class="alert alert-danger">Inserisci il titolo del modulo.</div>`;
+        return;
+      }
+
+      if (!file && !url) {
+        document.getElementById("moduleUploadFeedback").innerHTML =
+          `<div class="alert alert-warn">Allega un file oppure inserisci un link esterno.</div>`;
+        return;
+      }
+
+      let fileData = "";
+      let fileName = "";
+      let fileType = "";
+
+      if (file) {
+        if (file.size > 720000) {
+          document.getElementById("moduleUploadFeedback").innerHTML =
+            `<div class="alert alert-danger">Il file supera il limite consigliato (~700 KB) per il salvataggio diretto su Firestore. Usa un file più leggero o un link esterno.</div>`;
+          return;
+        }
+        fileData = await readFileAsDataUrl(file);
+        fileName = file.name;
+        fileType = file.type || "application/octet-stream";
+      }
+
+      const id = "mod_" + Date.now();
+      const item = {
+        id,
+        title,
+        step,
+        desc,
+        url: url || "",
+        fileName,
+        fileType,
+        fileData,
+        uploadedBy: currentUser.name,
+        createdAt: new Date().toISOString()
+      };
+
+      modules.push(item);
+      saveLocalCache();
+      if (cloudActive && db) {
+        try {
+          await setDoc(doc(db, "modules", id), item);
+        } catch (err) {
+          document.getElementById("moduleUploadFeedback").innerHTML =
+            `<div class="alert alert-warn">Salvato in locale, ma Firestore ha restituito un errore: ${err.message}</div>`;
+          renderAll();
+          return;
+        }
+      }
+
+      document.getElementById("modTitle").value = "";
+      document.getElementById("modDesc").value = "";
+      document.getElementById("modUrl").value = "";
+      fileInput.value = "";
+      document.getElementById("moduleUploadFeedback").innerHTML =
+        `<div class="alert alert-success">Modulo <strong>${title}</strong> pubblicato.</div>`;
+      renderAll();
+    };
+
+    window.removeAttachedFileFromModule = async function(id) {
+      if (!currentUser || currentUser.role !== "instructor") return;
+      const mod = modules.find(m => m.id === id);
+      if (!mod || !mod.fileData) return;
+      if (!confirm(`Rimuovere il file allegato "${mod.fileName || "file"}" dal modulo "${mod.title}"?`)) return;
+
+      const updated = { ...mod, fileData: "", fileName: "", fileType: "" };
+      modules = modules.map(m => m.id === id ? updated : m);
+      saveLocalCache();
+
+      if (cloudActive && db) {
+        try {
+          await setDoc(doc(db, "modules", id), updated);
+        } catch (err) {
+          document.getElementById("moduleListFeedback").innerHTML =
+            `<div class="alert alert-danger">Errore durante la rimozione del file su Firestore: ${err.message}</div>`;
+          renderAll();
+          return;
+        }
+      }
+
+      document.getElementById("moduleListFeedback").innerHTML =
+        `<div class="alert alert-success">File rimosso dal modulo <strong>${mod.title}</strong>.</div>`;
+      renderAll();
+    };
+
+    window.deleteCourseModule = async function(id) {
+      if (!currentUser || currentUser.role !== "instructor") return;
+      const mod = modules.find(m => m.id === id);
+      const label = mod ? `"${mod.title}"` : "questo modulo";
+      if (!confirm(`Eliminare definitivamente ${label} e l'eventuale file allegato?`)) return;
+
+      modules = modules.filter(m => m.id !== id);
+      saveLocalCache();
+
+      if (cloudActive && db) {
+        try {
+          await deleteDoc(doc(db, "modules", id));
+        } catch (err) {
+          document.getElementById("moduleListFeedback").innerHTML =
+            `<div class="alert alert-danger">Errore durante l'eliminazione su Firestore: ${err.message}</div>`;
+          renderAll();
+          return;
+        }
+      }
+
+      document.getElementById("moduleListFeedback").innerHTML =
+        `<div class="alert alert-success">Modulo ${label} eliminato.</div>`;
+      renderAll();
+    };
+
+    window.downloadCourseModule = function(id) {
+      if (!isEnrolledForDownload()) {
+        alert("Il download è disponibile solo dopo aver completato l'iscrizione al Campo Volo.");
+        return;
+      }
+      const mod = modules.find(m => m.id === id);
+      if (!mod) return;
+
+      if (mod.fileData) {
+        const a = document.createElement("a");
+        a.href = mod.fileData;
+        a.download = mod.fileName || (mod.title.replace(/\s+/g, "_") + ".pdf");
+        a.click();
+      } else if (mod.url) {
+        window.open(mod.url, "_blank", "noopener,noreferrer");
+      }
+    };
+
+    window.submitRegistration = async function() {
+      const name = document.getElementById("regName").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const drone = document.getElementById("regDrone").value.trim() || "Non specificato";
+      const category = document.getElementById("regCategory").value;
+      const approach = document.getElementById("regApproach").value;
+      const group = document.getElementById("regGroup").value;
+      const hasDFlight = document.getElementById("chkDFlight").checked;
+      const hasInsurance = document.getElementById("chkInsurance").checked;
+      const hasCertificate = document.getElementById("chkCertificate").checked;
+
+      if (!name || !phone) {
+        document.getElementById("regResultBox").innerHTML =
+          `<div class="alert alert-danger">Compila i campi obbligatori (*).</div>`;
+        return;
+      }
+
+      if (cloudActive && db) {
+        try {
+          const snap = await getDocs(collection(db, "registrations"));
+          registrations = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        } catch (e) {}
+      }
+
+      const assignedCode = getNextStudentCode();
+      const docId = `allievo_${assignedCode}`;
+      const record = {
+        id: docId,
+        code: assignedCode,
+        name,
+        phone,
+        email,
+        drone,
+        category,
+        approach,
+        group,
+        hasDFlight,
+        hasInsurance,
+        hasCertificate,
+        loggedHours: 0,
+        loggedSessions: 0,
+        status: "Confermato",
+        createdAt: new Date().toISOString()
+      };
+
+      registrations.push(record);
+      saveLocalCache();
+
+      if (cloudActive && db) {
+        await setDoc(doc(db, "registrations", docId), record);
+        await setDoc(doc(db, "users", docId), {
+          name,
+          role: group.includes("GEV") ? "gev" : "student",
+          code: assignedCode
+        }, { merge: true });
+      }
+
+      if (currentUser && currentUser.role === "guest") {
+        const parts = name.split(/\s+/);
+        currentUser = {
+          id: docId,
+          name,
+          initials: parts.slice(0, 2).map(p => p[0]?.toUpperCase() || "").join("") || "AL",
+          role: group.includes("GEV") ? "gev" : "student",
+          code: assignedCode
+        };
+      }
+
+      document.getElementById("regName").value = "";
+      document.getElementById("regPhone").value = "";
+      document.getElementById("regEmail").value = "";
+      document.getElementById("regDrone").value = "";
+      document.getElementById("chkDFlight").checked = false;
+      document.getElementById("chkInsurance").checked = false;
+      document.getElementById("chkCertificate").checked = false;
+
+      document.getElementById("regResultBox").innerHTML = `
+        <div class="alert alert-success">
+          ✅ Iscrizione salvata (${category} • ${approach}). Codice assegnato: <span class="code-tag">${assignedCode}</span>
+          <button class="btn btn-sm" style="margin-left:8px;" onclick="navigator.clipboard?.writeText('${assignedCode}')">Copia</button>
+        </div>
+      `;
+      renderAll();
+    };
+
+    window.deleteRegistration = async function(docId) {
+      if (!confirm("Eliminare questa iscrizione dal registro?")) return;
+      registrations = registrations.filter(r => r.id !== docId);
+      saveLocalCache();
+      if (cloudActive && db) {
+        await deleteDoc(doc(db, "registrations", docId));
+      }
+      renderAll();
+    };
+
+    window.savePilotSelection = async function() {
+      if (!currentUser || currentUser.role === "guest") {
+        document.getElementById("selFeedback").innerHTML =
+          `<div class="alert alert-warn">Completa prima l'iscrizione nella sezione 2.</div>`;
+        return;
+      }
+      const item = {
+        id: currentUser.id,
+        code: currentUser.code,
+        name: currentUser.name,
+        category: document.getElementById("selCategory").value,
+        approach: document.getElementById("selApproach").value,
+        availability: document.getElementById("selAvailability").value,
+        updatedAt: new Date().toISOString()
+      };
+      selections = selections.filter(s => s.id !== item.id);
+      selections.push(item);
+      saveLocalCache();
+      if (cloudActive && db) {
+        await setDoc(doc(db, "selections", item.id), item);
+      }
+      document.getElementById("selFeedback").innerHTML =
+        `<div class="alert alert-success">Preferenza salvata (${item.category} • ${item.approach}) per <strong>${item.name}</strong>.</div>`;
+    };
+
+    window.addMeeting = async function() {
+      const date = document.getElementById("meetDate").value;
+      const type = document.getElementById("meetType").value;
+      const location = document.getElementById("meetLocation").value.trim();
+      const notes = document.getElementById("meetNotes").value.trim();
+      if (!date) return alert("Seleziona data e ora dell'incontro.");
+      const id = "meet_" + Date.now();
+      const item = {
+        id,
+        date,
+        type,
+        location,
+        instructor: currentUser ? currentUser.name : "Capizzi Luigi",
+        notes,
+        participants: []
+      };
+      meetings.push(item);
+      saveLocalCache();
+      if (cloudActive && db) {
+        await setDoc(doc(db, "meetings", id), item);
+      }
+      document.getElementById("meetNotes").value = "";
+      renderAll();
+    };
+
+    window.deleteMeeting = async function(id) {
+      meetings = meetings.filter(m => m.id !== id);
+      saveLocalCache();
+      if (cloudActive && db) {
+        await deleteDoc(doc(db, "meetings", id));
+      }
+      renderAll();
+    };
+
+    window.addPartner = async function() {
+      if (!currentUser || currentUser.role !== "instructor") return;
+      const type = document.getElementById("partnerType").value;
+      const entityCat = document.getElementById("partnerEntityCategory").value;
+      const gevEntity = document.getElementById("partnerGevEntity").value;
+      const gevCustom = document.getElementById("partnerGevCustom").value.trim();
+      const name = document.getElementById("partnerName").value.trim();
+      const role = document.getElementById("partnerRole").value.trim() || "-";
+      const info = document.getElementById("partnerInfo").value.trim() || "-";
+      const logoFileInput = document.getElementById("partnerLogoFile");
+      const logoUrlInput = document.getElementById("partnerLogoUrl");
+      const file = logoFileInput?.files?.[0];
+      const logoUrl = logoUrlInput?.value.trim() || "";
+
+      if (!name) {
+        document.getElementById("partnerFeedback").innerHTML =
+          `<div class="alert alert-danger">Inserisci il nome del collaboratore, azienda o ente.</div>`;
+        return;
+      }
+
+      let entityLabel = entityCat;
+      if (entityCat === "Ente pubblico GEV") {
+        entityLabel = `Ente pubblico GEV (Regione Lombardia) — ${gevEntity}${gevCustom ? ` (${gevCustom})` : ""}`;
+      }
+
+      let logoData = "";
+      if (file) {
+        try {
+          logoData = await compressImageFile(file, 220, 0.82);
+        } catch (e) {
+          document.getElementById("partnerFeedback").innerHTML =
+            `<div class="alert alert-danger">Errore nel caricamento dell'immagine logo.</div>`;
+          return;
+        }
+      } else if (logoUrl) {
+        logoData = logoUrl;
+      }
+
+      const id = "partner_" + Date.now();
+      const item = {
+        id,
+        type,
+        entityCategory: entityCat,
+        entityLabel,
+        name,
+        role,
+        info,
+        logo: logoData,
+        addedBy: currentUser.name,
+        createdAt: new Date().toISOString()
+      };
+
+      partners.push(item);
+      saveLocalCache();
+      if (cloudActive && db) {
+        await setDoc(doc(db, "partners", id), item);
+      }
+
+      document.getElementById("partnerName").value = "";
+      document.getElementById("partnerRole").value = "";
+      document.getElementById("partnerInfo").value = "";
+      document.getElementById("partnerGevCustom").value = "";
+      if (logoFileInput) logoFileInput.value = "";
+      if (logoUrlInput) logoUrlInput.value = "";
+      document.getElementById("partnerFeedback").innerHTML =
+        `<div class="alert alert-success">${type} <strong>${name}</strong> (${entityLabel}) salvato e sincronizzato.</div>`;
+      renderAll();
+    };
+
+    window.deletePartner = async function(id) {
+      if (!currentUser || currentUser.role !== "instructor") return;
+      if (!confirm("Rimuovere questa voce dall'elenco?")) return;
+      partners = partners.filter(p => p.id !== id);
+      saveLocalCache();
+      if (cloudActive && db) {
+        await deleteDoc(doc(db, "partners", id));
+      }
+      renderAll();
+    };
+
+    window.uploadBrandLogo = async function(event, key) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const dataUrl = await compressImageFile(file, 220, 0.8);
+      branding[key] = dataUrl;
+      saveLocalCache();
+      if (cloudActive && db) {
+        await setDoc(doc(db, "branding", "main"), { [key]: dataUrl }, { merge: true });
+      }
+      renderAll();
+      document.getElementById("adminMediaFeedback").innerHTML =
+        `<div class="alert alert-success">Logo aggiornato su Cloud Firestore.</div>`;
+    };
+
+    window.saveBrandUrl = async function(key) {
+      const map = { gev: "urlLogoGev", uas: "urlLogoUas", df: "urlLogoDf" };
+      const val = document.getElementById(map[key]).value.trim();
+      if (!val) return;
+      branding[key] = val;
+      saveLocalCache();
+      if (cloudActive && db) {
+        await setDoc(doc(db, "branding", "main"), { [key]: val }, { merge: true });
+      }
+      renderAll();
+      document.getElementById("adminMediaFeedback").innerHTML =
+        `<div class="alert alert-success">URL logo salvato su Cloud Firestore.</div>`;
+    };
+
+    window.uploadInstructorPhoto = async function(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const targetId = document.getElementById("adminPhotoTarget").value;
+      const dataUrl = await compressImageFile(file, 240, 0.8);
+      userPhotos[targetId] = dataUrl;
+      saveLocalCache();
+      if (cloudActive && db) {
+        await setDoc(doc(db, "users", targetId), { photo: dataUrl }, { merge: true });
+      }
+      renderAll();
+      document.getElementById("adminMediaFeedback").innerHTML =
+        `<div class="alert alert-success">Foto pilota salvata su Cloud Firestore.</div>`;
+    };
+
+    window.uploadOwnProfilePhoto = async function(event) {
+      const file = event.target.files?.[0];
+      if (!file || !currentUser || currentUser.role === "guest") return;
+      const dataUrl = await compressImageFile(file, 240, 0.8);
+      userPhotos[currentUser.id] = dataUrl;
+      saveLocalCache();
+      if (cloudActive && db) {
+        await setDoc(doc(db, "users", currentUser.id), { photo: dataUrl }, { merge: true });
+      }
+      renderAll();
+      document.getElementById("profileFeedback").innerHTML =
+        `<div class="alert alert-success">Foto profilo aggiornata.</div>`;
+    };
+
+    window.exportRegistrationsCsv = function() {
+      const headers = ["Codice", "Nominativo", "Telefono", "Email", "Categoria", "Approccio", "Drone", "Gruppo", "DFlight", "Assicurazione", "Attestato", "OreRegistrate", "Sedute"];
+      const rows = registrations.map(r => [
+        r.code, r.name, r.phone, r.email || "", r.category || r.level || "", r.approach || "", r.drone, r.group,
+        r.hasDFlight ? "SI" : "NO", r.hasInsurance ? "SI" : "NO", r.hasCertificate ? "SI" : "NO",
+        Number(r.loggedHours || 0).toFixed(2), Number(r.loggedSessions || 0)
+      ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(";"));
+      const csv = "\uFEFF" + [headers.join(";"), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "iscrizioni-ore-campo-volo-uas.csv";
+      a.click();
+    };
+
+    window.exportInstructorLogbookCsv = function() {
+      const headers = ["Data", "Istruttore", "Attivita", "Drone", "Ore", "Note"];
+      const rows = instructorLogs.map(l => [
+        l.date, l.instructorName, l.activity, l.drone, Number(l.hours || 0).toFixed(2), l.notes
+      ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(";"));
+      const csv = "\uFEFF" + [headers.join(";"), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "logbook-ore-istruttori-uas.csv";
+      a.click();
+    };
+
+    window.exportAllJson = function() {
+      const blob = new Blob([JSON.stringify({ registrations, meetings, selections, partners, modules, instructorLogs, collaborators, userPhotos, branding, fieldStatus }, null, 2)], {
+        type: "application/json"
+      });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "resoconto-campo-volo-uas.json";
+      a.click();
+    };
+
+    window.importAllJson = async function(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const text = await file.text();
+      const data = JSON.parse(text);
+      registrations = data.registrations || registrations;
+      meetings = data.meetings || meetings;
+      selections = data.selections || selections;
+      partners = data.partners || partners;
+      modules = data.modules || modules;
+      instructorLogs = data.instructorLogs || instructorLogs;
+      collaborators = data.collaborators || collaborators;
+      userPhotos = data.userPhotos || userPhotos;
+      branding = data.branding || branding;
+      fieldStatus = data.fieldStatus || fieldStatus;
+      saveLocalCache();
+      if (cloudActive && db) {
+        for (const r of registrations) await setDoc(doc(db, "registrations", r.id), r);
+        for (const m of meetings) await setDoc(doc(db, "meetings", m.id), m);
+        for (const p of partners) await setDoc(doc(db, "partners", p.id), p);
+        for (const md of modules) await setDoc(doc(db, "modules", md.id), md);
+        for (const il of instructorLogs) await setDoc(doc(db, "instructor_logs", il.id), il);
+        for (const cb of collaborators) await setDoc(doc(db, "field_collaborators", cb.id), cb);
+        await setDoc(doc(db, "branding", "main"), { ...branding, fieldStatus }, { merge: true });
+      }
+      renderAll();
+      alert("Backup JSON importato e sincronizzato.");
+    };
+
+    function formatDocBadges(r) {
+      const items = [];
+      if (r.hasDFlight) items.push(`<span class="tag-type ok">D-Flight</span>`);
+      if (r.hasInsurance) items.push(`<span class="tag-type ok">RC OK</span>`);
+      if (r.hasCertificate) items.push(`<span class="tag-type">Attestato</span>`);
+      return items.length ? items.join(" ") : `<span style="color:var(--muted);font-size:0.8rem;">Da verificare</span>`;
+    }
+
+    function renderAll() {
+      const logoGev = document.getElementById("hdrLogoGev");
+      const logoUas = document.getElementById("hdrLogoUas");
+      const logoDf = document.getElementById("hdrLogoDf");
+      logoGev.innerHTML = branding.gev ? `<img src="${branding.gev}" alt="GEV" />` : "GEV";
+      logoUas.innerHTML = branding.uas ? `<img src="${branding.uas}" alt="UAS" />` : "UAS";
+      logoDf.innerHTML = branding.df ? `<img src="${branding.df}" alt="DF" />` : "DF";
+
+      const statusBanner = document.getElementById("fieldStatusBanner");
+      if (statusBanner) {
+        statusBanner.className = "field-status-banner" + (fieldStatus.level === "warn" ? " warn" : (fieldStatus.level === "closed" ? " closed" : ""));
+        document.getElementById("fieldStatusText").textContent = fieldStatus.text;
+        document.getElementById("fieldStatusUpdated").textContent = fieldStatus.updatedAt || "";
+      }
+
+      const isInstructor = currentUser?.role === "instructor";
+      const isGev = currentUser?.role === "gev";
+      const isCollab = currentUser?.role === "collaborator";
+      const canDownload = isEnrolledForDownload();
+
+      const totalsByInst = { inst_capizzi: 0, inst_fanchini: 0, inst_martuccio: 0 };
+      let totalInstHours = 0;
+      instructorLogs.forEach(l => {
+        const h = Number(l.hours || 0);
+        totalInstHours += h;
+        if (totalsByInst[l.instructorId] !== undefined) {
+          totalsByInst[l.instructorId] += h;
+        }
+      });
+
+      const elCap = document.getElementById("hrs_inst_capizzi");
+      const elFan = document.getElementById("hrs_inst_fanchini");
+      const elMar = document.getElementById("hrs_inst_martuccio");
+      if (elCap) elCap.textContent = totalsByInst.inst_capizzi.toFixed(2) + " h";
+      if (elFan) elFan.textContent = totalsByInst.inst_fanchini.toFixed(2) + " h";
+      if (elMar) elMar.textContent = totalsByInst.inst_martuccio.toFixed(2) + " h";
+
+      if (currentUser) {
+        document.getElementById("hdrUserName").textContent = currentUser.name;
+        document.getElementById("hdrUserCode").textContent = currentUser.fieldRole ? `Ruolo: ${currentUser.fieldRole}` : `ID: ${currentUser.code}`;
+        const badge = document.getElementById("hdrRoleBadge");
+        if (isInstructor) {
+          badge.textContent = "ISTRUTTORE UAS";
+          badge.className = "role-badge";
+        } else if (isCollab) {
+          badge.textContent = "PILOTA COLLABORATORE";
+          badge.className = "role-badge collab";
+        } else if (isGev) {
+          badge.textContent = "GRUPPO DRONI GEV";
+          badge.className = "role-badge gev";
+        } else {
+          badge.textContent = "ALLIEVO / PILOTA";
+          badge.className = "role-badge student";
+        }
+        const av = document.getElementById("hdrAvatar");
+        const photo = userPhotos[currentUser.id];
+        av.innerHTML = photo ? `<img src="${photo}" alt="${currentUser.initials}" />` : currentUser.initials;
+
+        let extraHoursHtml = "";
+        if (isInstructor) {
+          const myHrs = totalsByInst[currentUser.id] || 0;
+          extraHoursHtml = `<p><strong>Ore Logbook Istruttore Registrate:</strong> <span class="code-tag">${myHrs.toFixed(2)} ore</span></p>`;
+        } else if (isCollab) {
+          extraHoursHtml = `<p><strong>Ruolo Collaboratore Campo:</strong> <span class="tag-type">${currentUser.fieldRole || "Collaboratore"}</span></p>`;
+        } else {
+          const myRec = registrations.find(r => r.id === currentUser.id || String(r.code) === String(currentUser.code));
+          if (myRec) {
+            extraHoursHtml = `<p><strong>Ore Pratiche / Sedute Registrate:</strong> <span class="code-tag">${Number(myRec.loggedHours || 0).toFixed(2)} ore (${myRec.loggedSessions || 0} sedute)</span></p>`;
+          }
+        }
+
+        document.getElementById("profileSummaryBox").innerHTML = `
+          <p><strong>Nominativo:</strong> ${currentUser.name}</p>
+          <p><strong>Qualifica / Gruppo:</strong> ${isInstructor ? "Istruttore UAS" : (isCollab ? `Pilota Collaboratore (${currentUser.fieldRole || ""})` : (isGev ? "Gruppo Droni GEV" : "Allievo / Pilota"))}</p>
+          <p><strong>Codice:</strong> <span class="code-tag">${currentUser.code}</span></p>
+          ${extraHoursHtml}
+        `;
+      }
+
+      const lockBanner = document.getElementById("downloadLockBanner");
+      if (lockBanner) {
+        if (canDownload) {
+          lockBanner.innerHTML = `<div class="alert alert-success">✅ Accesso abilitato: puoi scaricare o aprire tutti i moduli caricati dagli istruttori.</div>`;
+        } else {
+          lockBanner.innerHTML = `<div class="alert alert-warn">🔒 Visualizzazione in sola lettura. Completa l'iscrizione nella sezione <strong>2. Iscrizione & Checklist Campo</strong> per sbloccare il download dei moduli.</div>`;
+        }
+      }
+
+      const modBox = document.getElementById("modulesListBox");
+      if (modBox) {
+        modBox.innerHTML = modules.length
+          ? modules.map(m => {
+              const sourceLabel = m.fileName ? `File: ${m.fileName}` : (m.url ? "Risorsa esterna" : "Modulo");
+              return `
+                <div class="module-item">
+                  <div>
+                    <span class="tag-type">${m.step}</span>
+                    <strong style="margin-left:8px;font-size:0.98rem;">${m.title}</strong>
+                    <div style="color:var(--muted);font-size:0.85rem;margin-top:4px;">${m.desc}</div>
+                    <div style="color:var(--muted);font-size:0.78rem;margin-top:4px;">${sourceLabel} • Caricato da ${m.uploadedBy || "Istruttore"}</div>
+                  </div>
+                  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;" class="no-print">
+                    <button class="btn btn-sm ${canDownload ? "btn-primary" : ""}" ${canDownload ? "" : "disabled"} onclick="downloadCourseModule('${m.id}')">
+                      ${canDownload ? "⬇️ Scarica" : "🔒 Solo dopo iscrizione"}
+                    </button>
+                    ${isInstructor && m.fileData ? `<button class="btn btn-sm" onclick="removeAttachedFileFromModule('${m.id}')">Rimuovi File</button>` : ""}
+                    ${isInstructor ? `<button class="btn btn-sm btn-danger" onclick="deleteCourseModule('${m.id}')">Elimina</button>` : ""}
+                  </div>
+                </div>
+              `;
+            }).join("")
+          : `<div class="stat-card" style="color:var(--muted);">Nessun modulo caricato al momento.</div>`;
+      }
+
+      document.getElementById("statTotalReg").textContent = registrations.length;
+      document.getElementById("statNextCode").textContent = getNextStudentCode();
+      document.getElementById("statTotalCollabs").textContent = collaborators.length;
+      document.getElementById("statInstructorHours").textContent = totalInstHours.toFixed(1) + " h";
+
+      const collabTbody = document.getElementById("collaboratorsAdminTbody");
+      if (collabTbody) {
+        collabTbody.innerHTML = collaborators.length
+          ? collaborators.map(c => `
+              <tr>
+                <td><strong>${c.name}</strong></td>
+                <td><span class="tag-type ok">${c.fieldRole}</span></td>
+                <td>${c.notes || "-"}</td>
+                <td class="no-print"><button class="btn btn-sm btn-danger" onclick="deleteCollaborator('${c.id}')">Elimina</button></td>
+              </tr>
+            `).join("")
+          : `<tr><td colspan="4" style="color:var(--muted);">Nessun Pilota collaboratore registrato al momento.</td></tr>`;
+      }
+
+      const pubTbody = document.getElementById("regPublicTbody");
+      pubTbody.innerHTML = registrations.length
+        ? registrations.map(r => `
+            <tr>
+              <td><span class="code-tag">${r.code}</span></td>
+              <td><strong>${r.name}</strong></td>
+              <td>${r.group || "-"}</td>
+              <td>${r.category || r.level || "-"}</td>
+              <td>${r.approach || "-"}</td>
+              <td>${formatDocBadges(r)}</td>
+              <td><strong>${Number(r.loggedHours || 0).toFixed(2)} h</strong> (${r.loggedSessions || 0})</td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="7" style="color:var(--muted);">Nessuna iscrizione registrata al momento.</td></tr>`;
+
+      const admTbody = document.getElementById("adminRegTbody");
+      admTbody.innerHTML = registrations.length
+        ? registrations.map(r => `
+            <tr>
+              <td><span class="code-tag">${r.code}</span></td>
+              <td><strong>${r.name}</strong><br/><small style="color:var(--muted)">${r.group || ""}</small></td>
+              <td>${r.phone}<br/><small style="color:var(--muted)">${r.drone || ""}</small></td>
+              <td><strong>${r.category || r.level || "-"}</strong><br/><small style="color:var(--muted)">${r.approach || "-"}</small></td>
+              <td>${formatDocBadges(r)}</td>
+              <td><strong>${Number(r.loggedHours || 0).toFixed(2)} h</strong><br/><small style="color:var(--muted)">${r.loggedSessions || 0} sedute</small></td>
+              <td class="no-print">
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                  <button class="btn btn-sm btn-accent" onclick="logStudentAttendance('${r.id}', 1)">+1h</button>
+                  <button class="btn btn-sm" onclick="logStudentAttendance('${r.id}', 0.5)">+0.5h</button>
+                  <button class="btn btn-sm btn-danger" onclick="deleteRegistration('${r.id}')">Elimina</button>
+                </div>
+              </td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="7" style="color:var(--muted);">Nessun allievo o volontario iscritto.</td></tr>`;
+
+      const instLogTbody = document.getElementById("instructorLogTbody");
+      if (instLogTbody) {
+        instLogTbody.innerHTML = instructorLogs.length
+          ? instructorLogs.map(l => `
+              <tr>
+                <td>${l.date}</td>
+                <td><strong>${l.instructorName}</strong></td>
+                <td>${l.activity}</td>
+                <td>${l.drone}</td>
+                <td><span class="code-tag">${Number(l.hours || 0).toFixed(2)} h</span></td>
+                <td>${l.notes}</td>
+                <td class="no-print"><button class="btn btn-sm btn-danger" onclick="deleteInstructorLogEntry('${l.id}')">X</button></td>
+              </tr>
+            `).join("")
+          : `<tr><td colspan="7" style="color:var(--muted);">Nessuna sessione registrata nel logbook istruttori.</td></tr>`;
+      }
+
+      const meetTbody = document.getElementById("meetingsTbody");
+      meetTbody.innerHTML = meetings.length
+        ? meetings.map(m => {
+            const parts = Array.isArray(m.participants) ? m.participants : [];
+            const isJoined = currentUser && parts.some(p => p.id === currentUser.id);
+            const namesList = parts.map(p => p.name).join(", ");
+            return `
+              <tr>
+                <td>${m.date.replace("T", " ")}</td>
+                <td><strong>${m.type}</strong><br/><small style="color:var(--muted)">${m.notes || ""}</small></td>
+                <td>${m.location}</td>
+                <td>${m.instructor}</td>
+                <td>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span class="tag-type ok">${parts.length} iscritti</span>
+                    ${currentUser && currentUser.role !== "guest" ? `
+                      <button class="btn btn-sm ${isJoined ? "btn-warn" : "btn-primary"} no-print" onclick="toggleMeetingRsvp('${m.id}')">
+                        ${isJoined ? "✓ Confermato (Annulla)" : "+ Partecipo"}
+                      </button>
+                    ` : ""}
+                    ${isInstructor ? `<button class="btn btn-sm btn-danger no-print" onclick="deleteMeeting('${m.id}')">X</button>` : ""}
+                  </div>
+                  ${isInstructor && namesList ? `<div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">Elenco: ${namesList}</div>` : ""}
+                </td>
+              </tr>
+            `;
+          }).join("")
+        : `<tr><td colspan="5" style="color:var(--muted);">Nessun incontro programmato.</td></tr>`;
+
+      const partnersTbody = document.getElementById("partnersTbody");
+      partnersTbody.innerHTML = partners.length
+        ? partners.map(p => {
+            const initials = String(p.name || "SP").trim().split(/\s+/).slice(0, 2).map(w => w[0]?.toUpperCase() || "").join("") || "SP";
+            const logoCell = p.logo
+              ? `<div class="partner-logo-box"><img src="${p.logo}" alt="${p.name}" /></div>`
+              : `<div class="partner-logo-box">${initials}</div>`;
+            const entityDisplay = p.entityLabel || p.entityCategory || "Privato";
+            return `
+              <tr>
+                <td>${logoCell}</td>
+                <td><span class="tag-type ${p.type === "Sponsor" ? "sponsor" : ""}">${p.type}</span></td>
+                <td><span class="tag-type entity">${entityDisplay}</span></td>
+                <td><strong>${p.name}</strong></td>
+                <td>${p.role}</td>
+                <td>${p.info}</td>
+                ${isInstructor ? `<td class="no-print"><button class="btn btn-sm btn-danger" onclick="deletePartner('${p.id}')">Elimina</button></td>` : ""}
+              </tr>
+            `;
+          }).join("")
+        : `<tr><td colspan="${isInstructor ? 7 : 6}" style="color:var(--muted);">Nessun collaboratore o sponsor aggiuntivo inserito.</td></tr>`;
+
+      document.querySelectorAll(".instructor-only-col").forEach(el => {
+        el.classList.toggle("hidden", !isInstructor);
+      });
+    }
+
+    initCloud();
+  </script>
+</body>
+</html>
